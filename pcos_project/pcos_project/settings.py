@@ -11,9 +11,14 @@ RESOURCE_DIR = Path(os.getenv("PCOS_RESOURCE_DIR", BASE_DIR))
 DATABASE_PATH = Path(os.getenv("PCOS_DB_PATH", BASE_DIR / "db.sqlite3"))
 STATIC_ROOT_PATH = Path(os.getenv("PCOS_STATIC_ROOT", BASE_DIR / "staticfiles"))
 
-SECRET_KEY = "pcos-ai-clinical-support-platform-dev-key"
-DEBUG = True
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", "*"]
+SECRET_KEY = os.getenv("SECRET_KEY", "pcos-ai-clinical-support-platform-dev-key")
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"
+ALLOWED_HOSTS = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost,.onrender.com,*").split(",") if h.strip()]
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.onrender.com",
+    "http://127.0.0.1:8000",
+    "http://localhost:8000",
+]
 
 
 INSTALLED_APPS = [
@@ -27,6 +32,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
