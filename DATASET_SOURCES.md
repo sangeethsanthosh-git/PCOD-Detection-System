@@ -1,5 +1,9 @@
 # Public PCOS Dataset Notes
 
+The web app does not call a PCOS/PCOD data API. Its prediction artifacts are trained on local clinical rows, and the app loads `dataset/data1.csv` for analytics/default values and to fit the basic-screening model. No reviewed API provides patient-level records with a matching, licensed schema that can safely replace this CSV. Keep the reference CSV with the deployment; adding an unrelated source would break feature compatibility.
+
+The Render service does not need to download the training dataset during build or startup. The CSV and model artifacts are deployed as repository files, which makes deploys reproducible and avoids relying on a third-party endpoint.
+
 Current structured clinical model status:
 - Best local holdout accuracy is 94.50% in `results/model_metrics.csv`.
 - The current production-friendly tabular model is trained on the 45-column clinical dataset in `dataset/data1.csv`.

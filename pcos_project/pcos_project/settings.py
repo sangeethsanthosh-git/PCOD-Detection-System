@@ -13,7 +13,7 @@ STATIC_ROOT_PATH = Path(os.getenv("PCOS_STATIC_ROOT", BASE_DIR / "staticfiles"))
 
 SECRET_KEY = os.getenv("SECRET_KEY", "pcos-ai-clinical-support-platform-dev-key")
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
-ALLOWED_HOSTS = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost,.onrender.com,*").split(",") if h.strip()]
+ALLOWED_HOSTS = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost,.onrender.com").split(",") if h.strip()]
 CSRF_TRUSTED_ORIGINS = [
     "https://*.onrender.com",
     "http://127.0.0.1:8000",

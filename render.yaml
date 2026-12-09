@@ -3,8 +3,8 @@ services:
     name: pcod-detection-system
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements-render.txt && cd pcos_project && python manage.py collectstatic --noinput && python manage.py migrate --noinput
-    startCommand: cd pcos_project && gunicorn pcos_project.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    buildCommand: pip install -r requirements-render.txt && python pcos_project/manage.py collectstatic --noinput --settings=pcos_project.settings && python pcos_project/manage.py migrate --noinput --settings=pcos_project.settings
+    startCommand: gunicorn pcos_project.wsgi:application --chdir pcos_project --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
@@ -12,3 +12,11 @@ services:
         value: "False"
       - key: SECRET_KEY
         generateValue: true
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
+      - key: PCOS_RESOURCE_DIR
+        value: /opt/render/project/src/pcos_project
+      - key: PCOS_STATIC_ROOT
+        value: /opt/render/project/src/pcos_project/staticfiles
+      - key: PCOS_DB_PATH
+        value: /opt/render/project/src/pcos_project/db.sqlite3

@@ -1,5 +1,18 @@
 # PCOD Detection System
 
+## Deploy on Render
+
+This repository includes a Render Blueprint in `render.yaml`.
+
+1. Push this repository to GitHub.
+2. In Render, choose **New + > Blueprint** and connect this repository.
+3. Render reads `render.yaml`, installs `requirements-render.txt`, collects static files, applies migrations, and starts Gunicorn. The Blueprint generates `SECRET_KEY` for you.
+4. After the first deploy, open the generated `.onrender.com` URL.
+
+Render's free filesystem is ephemeral. SQLite data can reset after a restart or redeploy; use a managed PostgreSQL service if stored data must persist.
+
+The model artifacts and reference CSV are deployed with the app. The app does not use a PCOS/PCOD API because its analytics and screening model require row-level clinical data matching its existing feature schema. See [DATASET_SOURCES.md](DATASET_SOURCES.md) for reviewed data sources and limitations.
+
 A desktop-ready PCOS prediction platform built with Django, machine learning, and a packaged Windows executable.
 
 Desktop app name: `PCOS AI Clinical Support Platform`
